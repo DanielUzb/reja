@@ -24,16 +24,17 @@ app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4 Routing code
-app.get("/author", (req, res) => {
-  res.render("author", { user });
-});
+// app.get("/author", (req, res) => {
+//   res.render("author", { user });
+// });
 
 app.get("/", (req, res) => {
-  res.render("author", { user });
+  res.render("reja");
 });
 
 const server = http.createServer(app);
 const PORT = 3000;
 server.listen(PORT, function () {
-  console.log(`The server is running successfully on port: ${PORT}`);
+  console.log(`The server is running successfully on port: ${PORT}, http://localhost:${PORT}`
+  );
 });
