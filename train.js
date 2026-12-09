@@ -23,6 +23,13 @@ function countNumbers(str) {
 }
 console.log(countNumbers("s0ft7ware1eng1neer9")); 
 
+
+function checkContent(soz1, soz2) {
+  return soz1.split("").sort().join("") === soz2.split("").sort().join("");
+}
+
+console.log(checkContent("hellomit", "llmtieoh"));
+
 // console.log("Jack Ma maslahatlari");
 // const list = [
 //   "yahshi talaba boling", // 0-20
