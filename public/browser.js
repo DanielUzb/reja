@@ -57,21 +57,24 @@ document.addEventListener("click", function (e) {
 
 
 // edit oper
+// edit tugmasini borligini tekashirish 
 if (e.target.classList.contains("edit-me")){
 let userInput = prompt(
-    "O'zgartirish kiriting",
+    "O'zgartirish kiriting", // o'z qiymatini olib beradi (eskisi tayor turadi)
      e.target.parentElement.parentElement.querySelector(".item-text")
      .innerHTML);   
      if (userInput){
+       // serverga id va yangi matnni yuboramiz
         axios
         .post("/edit-item",{
         id: e.target.getAttribute("data-id"),
              new_input: userInput,})
-
+// muvaffaqiyatli bolsa, sahifani yangilaydi
              .then((response) => {
-                  console.log(response.data);
+                  console.log(response.data); // frontendga o'zgargan qiymatni pryamoy chiqarib beradi 
                   e.target.parentElement.parentElement.querySelector(".item-text")
      .innerHTML = userInput;
+     // xato bolsa buyer ishlaydi
              }).catch((err) => {
                  console.log("Iltimos qaytdan harakat qiling")
 });
@@ -79,10 +82,14 @@ let userInput = prompt(
 }
 })
 
+// hammasini o'chirish
 
 document.getElementById("clean-all").addEventListener("click", function() {
+    // serverga hammasini ochirish sorovini yuborish
     axios.post("/delete-all", { delete_all: true}).then(response => {
-    alert(response.data.state);
+    // o'chirildi degan pop-up chiqaradi
+        alert(response.data.state);
+        // sahifani qayta yangilab beradi
         document.location.reload();
     })
 })

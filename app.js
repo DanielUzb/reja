@@ -40,19 +40,18 @@ db.collection("plans").deleteOne({
   })
 });
 
-app.post("/delete-all", (req, res) => {
-if (req.body.delete_all) {
-  db.collection("plans").deleteMany(function () {
-    res.json({ state: "Hamma rejalar o'chirildi" })
-  })
-}
-})
 
+
+// edit item
+// "/edit-item" ga kegan  POST sorovini qabul qilish
 app.post("/edit-item", (req, res) => {
   const data = req.body;
   console.log(data);
+  // plans collectiondan bitta hujjatni yangilash
   db.collection("plans").findOneAndUpdate(
+    //string id ni objectId ga aylantiradi 
   { _id: new mongodb.ObjectId(data.id) },
+  // $set faqat reja maydonini ozgartiradi
   { $set: { reja: data.new_input } },
   (err) => {
     if (err) return res.end("something went wrong");
@@ -61,6 +60,19 @@ app.post("/edit-item", (req, res) => {
 );
 });
 
+
+// hammasini o'chirish
+// "/delete-all" ga kegan  POST sorovini qabul qilish
+app.post("/delete-all", (req, res) => {
+  // frontend delete_all:  true yuborganini tekshirish
+if (req.body.delete_all) {
+  //hamma hujjatlarni ochirish
+  db.collection("plans").deleteMany(function () {
+    // frontend da alertda chiqadigan javob 
+    res.json({ state: "Hamma rejalar o'chirildi" })
+  })
+}
+})
   
 
 app.get("/", function (req, res) {

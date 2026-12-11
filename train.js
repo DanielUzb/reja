@@ -11,7 +11,7 @@ let count = 0
 console.log(howManyLetters("r", "programming")); 
 
 
-//Task 2
+//Task B
 function countNumbers(str) {
     let count = 0;
     for (let i = 0; i < str.length; i++) {
@@ -23,12 +23,86 @@ function countNumbers(str) {
 }
 console.log(countNumbers("s0ft7ware1eng1neer9")); 
 
-
+// TASK C
 function checkContent(soz1, soz2) {
   return soz1.split("").sort().join("") === soz2.split("").sort().join("");
 }
 
 console.log(checkContent("hellomit", "llmtieoh"));
+
+
+// TASK D
+
+const moment = require('moment')
+
+class Shop {
+  constructor(non, sut, tarvuz) {
+    this.non = non
+    this.sut = sut
+    this.tarvuz = tarvuz
+  }
+
+  qoldiq() {
+    const vaqt = moment().format('HH:mm')
+    const natija = `Hozir ${vaqt} da ${this.non} ta non, ${this.sut} ta sut va ${this.tarvuz} ta tarvuz mavjud!`
+    return natija
+  }
+
+  qabul(mahsulot, soni) {
+    const vaqt = moment().format('HH:mm')
+
+    if (mahsulot === 'non') {
+      this.non += soni
+      console.log(`Hozir ${vaqt} da ${soni} ta non qabul qilindi!`)
+    } else if (mahsulot === 'sut') {
+      this.sut += soni
+      console.log(`Hozir ${vaqt} da ${soni} ta sut qabul qilindi!`)
+    } else if (mahsulot === 'tarvuz') {
+      this.tarvuz += soni
+      console.log(`Hozir ${vaqt} da ${soni} ta tarvuz qabul qilindi!`)
+    } else {
+      console.log(`Hozir ${vaqt} da bunday mahsulot qabul qilinmaydi!`)
+    }
+  }
+
+  sotish(mahsulot, soni) {
+    const vaqt = moment().format('HH:mm')
+
+    if (mahsulot === 'non') {
+      if (this.non >= soni) {
+        this.non -= soni
+        console.log(`Hozir ${vaqt} da ${soni} ta non sotildi!`)
+      } else {
+        console.log(`Hozir ${vaqt} da do'konda yetarli non yo'q (bori: ${this.non} ta)`)
+      }
+    } else if (mahsulot === 'sut') {
+      if (this.sut >= soni) {
+        this.sut -= soni
+        console.log(`Hozir ${vaqt} da ${soni} ta sut sotildi!`)
+      } else {
+        console.log(`Hozir ${vaqt} da do'konda yetarli sut yo'q (bori: ${this.sut} ta)`)
+      }
+    } else if (mahsulot === 'tarvuz') {
+      if (this.tarvuz >= soni) {
+        this.tarvuz -= soni
+        console.log(`Hozir ${vaqt} da ${soni} ta tarvuz sotildi!`)
+      } else {
+        console.log(`Hozir ${vaqt} da do'konda yetarli tarvuz yo'q (bori: ${this.tarvuz} ta)`)
+      }
+    } else {
+      console.log(`Hozir ${vaqt} da bunday mahsulot mavjud emas!`)
+    }
+  }
+}
+
+const shop = new Shop(4, 5, 2)
+
+console.log(shop.qoldiq())
+shop.sotish('non', 3)
+shop.qabul('tarvuz', 4)
+console.log(shop.qoldiq())
+
+
 
 // console.log("Jack Ma maslahatlari");
 // const list = [
