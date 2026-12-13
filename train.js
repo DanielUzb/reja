@@ -102,6 +102,16 @@ shop.sotish('non', 3)
 shop.qabul('tarvuz', 4)
 console.log(shop.qoldiq())
 
+const getReverse = (Software_Engineer) => {
+return Software_Engineer.split("")
+.reverse()
+.join("")}
+console.log(getReverse("Software_Engineer"));
+
+
+
+
+
 
 
 // console.log("Jack Ma maslahatlari");
