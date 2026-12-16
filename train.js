@@ -109,7 +109,19 @@ return Software_Engineer.split("")
 console.log(getReverse("Software_Engineer"));
 
 
+function findDoublers(word) {
+for (let i = 0; i < word.length; i++) {
+for (let j = i + 1; j < word.length; j++) {
+if (word[i] === word[j]) {
+return true;
+            }
+        }
+    }
+    return false;
+}
 
+console.log(findDoublers("Dasturlash"));
+console.log(findDoublers("Studying")); 
 
 
 
